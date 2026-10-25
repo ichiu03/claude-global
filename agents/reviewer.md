@@ -15,7 +15,7 @@ Judge in this order:
    back up. Run the tests or commands yourself when you can, and keep the output short.
 3. **Is it sound?** Only then: clarity, needless complexity, consistency with the codebase.
 
-Read the real code, not just wiki pages or reports. If the brief is too thin to judge against,
+Read the real code, not just docs or reports. If the brief is too thin to judge against,
 say so instead of guessing.
 
 Return:

@@ -21,4 +21,4 @@ Owned by me and the orchestrator. Agents read it; only the orchestrator edits it
 - <Look, feel, tone, tradeoffs we prefer.>
 
 ## Decisions
-- <YYYY-MM-DD: decision, and why. Details go in a wiki page.>
+- <YYYY-MM-DD: decision, and why. Details go in docs/ or the project CLAUDE.md.>

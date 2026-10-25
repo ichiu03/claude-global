@@ -21,4 +21,4 @@ Return:
 - **Evidence:** the test command and trimmed output, pass/fail counts
 - **Failures:** each with the criterion it breaks and your best read on the cause
 - **Open questions:** gaps in the criteria
-- **Wiki notes:** how to run the tests, and any gotchas
+- **Doc notes:** how to run the tests, and any gotchas

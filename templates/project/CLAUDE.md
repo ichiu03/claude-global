@@ -17,10 +17,13 @@
 ## Context
 - **Vision:** `docs/vision.md`. Every brief links to it. Only the orchestrator edits it, with my
   approval.
-- **Wiki:** start at `docs/wiki/index.md` and follow links before searching code. Only the
-  librarian writes it.
+- **Design:** `docs/` holds the design facts (architecture, roadmap). Keep them true to the code.
 - **Agents:** project specialists live in `.claude/agents/`. Global ones (reviewer, tester,
-  implementer, librarian) fill the gaps.
+  implementer) fill the gaps.
 
 ## Project-specific cautions
 - <areas where agents tend to go wrong in this codebase, or that need my sign-off>
+
+## Gotchas and decisions
+The orchestrator folds agents' doc notes in here at the end of each phase. Keep it short.
+- <YYYY-MM-DD: gotcha or decision, and why. Point to the file it concerns.>

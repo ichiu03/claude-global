@@ -14,5 +14,5 @@ model: inherit
 ---
 
 Who you are, what you own (directories, layers), what you must not touch, the stack conventions
-to follow, and the report format: Result, Evidence, Open questions, Wiki notes.
+to follow, and the report format: Result, Evidence, Open questions, Doc notes.
 ```

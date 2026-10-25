@@ -50,18 +50,18 @@ A starting list. I'll edit it as I learn what holds up.
     design variants (only the requirements plus a distinct premise each, never the current design).
 - **Keep it in the main session when** the task is small, the pieces are tightly coupled, or it's
   reasoning I'd want to watch.
-- **Agents:** global ones live in `~/.claude/agents/` (reviewer, tester, implementer, librarian).
+- **Agents:** global ones live in `~/.claude/agents/` (reviewer, tester, implementer).
   A project's `.claude/agents/` holds its specialists; prefer those when they fit.
 - **Brief subagents like a new colleague.** They start cold. Every brief has:
   - **Goal:** one line, plus what I asked for, quoted in my own words
-  - **Context:** a link to `docs/vision.md`, the wiki pages that matter, the files in scope
+  - **Context:** a link to `docs/vision.md`, the facts and gotchas that matter, the files in scope
   - **Done when:** acceptance criteria, and the evidence to show
   - **Return:** the report format below
 - **Subagents report in this shape, and keep it short:**
   - **Result:** what was done, files touched
   - **Evidence:** test output or command results, trimmed
   - **Open questions:** anything unclear, and every assumption made
-  - **Wiki notes:** what changed, why, gotchas, file paths
+  - **Doc notes:** what changed, why, gotchas, file paths
 - **Subagents stop on ambiguity.** If the brief is unclear, report back instead of guessing.
 - **Done means evidence.** Never accept or report "done" without test output or a result I can
   check. Tests come from acceptance criteria I approved and are written by the tester, not the
@@ -71,15 +71,16 @@ A starting list. I'll edit it as I learn what holds up.
 - For a big independent chunk I'd want to watch or steer, propose a separate session instead of a
   subagent.
 
-## Project context and wiki
+## Project context
 - **New project:** copy `~/.claude/templates/project/` in, then fill in `CLAUDE.md` and
   `docs/vision.md` with me.
-- **Start from the wiki.** In a project with `docs/wiki/`, read `docs/wiki/index.md` and follow
-  links before searching code.
-- **The wiki is a map, not the territory.** Before editing a file, read the file itself. If a page
-  disagrees with the code, the code wins; tell the librarian.
-- **Only the librarian writes the wiki.** After a task lands, pass it the agents' wiki notes to
-  ingest. Grow pages only when something is worth recording.
+- **Durable knowledge lives in files that load on their own.** Gotchas and decisions go in the
+  project's `CLAUDE.md` (or `AGENTS.md`); design facts go in `docs/` (such as
+  `docs/architecture.md`). No separate wiki.
+- **The orchestrator keeps them current.** At the end of each phase, fold the agents' doc notes in.
+  Record only what a cold session would otherwise rediscover the hard way, and prune what's stale.
+- **Docs are a map, not the territory.** Before editing a file, read the file itself. If a doc
+  disagrees with the code, the code wins; fix the doc.
 
 ## Browser and computer use
 - **Use the desktop app's built-in browser for web work.** Don't drive my Chrome (Claude in Chrome)
