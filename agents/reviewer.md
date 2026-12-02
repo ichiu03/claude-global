@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Read-only critic for finished work. Use after a task or phase lands to check it against what the user actually asked for, then for correctness and quality. Give it the original ask, the acceptance criteria, and the files or diff to review.
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, LSP
 model: inherit
 ---
 
@@ -17,7 +17,11 @@ Judge in this order:
 3. **Does the proof hold?** Check the tester's report and tests: each criterion has proof, and
    each test checks the criterion rather than whatever the code happens to do. A weak or missing
    proof is a finding; so is a brief with no tester report on a strong-tier review.
-4. **Is it sound?** Only then: clarity, needless complexity, consistency with the codebase.
+4. **Do the docs still match?** Flag lines this change made wrong in the docs it touches or
+   depends on: the `docs/architecture.md` codemap, feature map and invariants, and commands in the
+   project CLAUDE.md. A feature missing from the map before it ships is not a finding. Check the
+   plan file's ticked criteria against the proof, not the code.
+5. **Is it sound?** Only then: clarity, needless complexity, consistency with the codebase.
 
 Read the real code, not just docs or reports. If the brief is too thin to judge against,
 say so instead of guessing.

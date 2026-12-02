@@ -1,4 +1,9 @@
 {
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -103,13 +108,8 @@
   "enabledPlugins": {
     "superpowers@claude-plugins-official": false,
     "swift-lsp@claude-plugins-official": true,
-    "figma@claude-plugins-official": true
-  },
-  "theme": "dark",
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
+    "figma@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
   },
   "modelSettings": {
     "claude-opus-5-5": {
@@ -124,5 +124,6 @@
     "claude-haiku-5-5": {
       "autoCompactWindow": 400000
     }
-  }
+  },
+  "theme": "dark"
 }

@@ -20,7 +20,9 @@
 ## Context
 - **Vision:** `docs/vision.md`. Every brief links to it. Only the orchestrator edits it, with my
   approval.
-- **Design:** `docs/` holds the design facts (architecture, roadmap). Keep them true to the code.
+- **Architecture:** `docs/architecture.md` holds the codemap, the feature map and the invariants.
+  Read it before working in an unfamiliar area.
+- **Plans:** big work gets a plan file in `docs/plans/`; see its README.
 - **Agents:** project specialists live in `.claude/agents/`. Global ones (reviewer, tester,
   implementer) fill the gaps.
 

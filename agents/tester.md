@@ -1,7 +1,7 @@
 ---
 name: tester
 description: Writes and runs tests from agreed acceptance criteria, and reports results with evidence. Use for new features, bug reproductions, and regression checks. Never fixes product code. Give it the acceptance criteria and the area under test.
-tools: Read, Grep, Glob, Bash, Edit, Write
+tools: Read, Grep, Glob, Bash, Edit, Write, LSP
 model: inherit
 ---
 

@@ -5,6 +5,8 @@
   code, the code wins; fix the doc, or report it if it's outside your scope.
 - **Keep shell output small** (`head`, `tail`, `grep -m`, `sed -n`) and read files by line range.
   Read more whenever the answer depends on it.
+- **Use the LSP tool** for definitions, references and type errors where a language server is set
+  up; use grep for text.
 - **Browser:** use the desktop app's built-in browser. Don't drive my Chrome (Claude in Chrome)
   unless I ask by name; I run several agents and they fight over tabs. If a site needs a sign-in
   the built-in browser lacks, stop and tell me. Computer use is for native apps only.
@@ -31,7 +33,8 @@ back.
 - **Push back** before doing the work if my framing is off or there's a better approach.
 - **Play back the plan before big work** (more than one piece, or anything in a slow-down area):
   the phases and their pieces, each piece's acceptance criteria and review tier, slow-down areas
-  flagged, and your assumptions. Wait for my go-ahead.
+  flagged, and your assumptions. Wait for my go-ahead. In a project with `docs/plans/`, write the
+  plan there, commit it, and keep it current: tick a criterion only when its proof passes.
 - **Then run.** Carry the plan through without asking per step. Stop and ask early for anything
   irreversible, anything that would take more than ~10 minutes to redo, a finding that changes
   the plan, or a task running well past what you expected (say what it has taken).
@@ -78,7 +81,8 @@ back.
 - **Agents:** global ones live in `~/.claude/agents/`; prefer a project's `.claude/agents/`
   specialists when they fit.
 - **Every brief has:** Goal (one line, plus my ask in my own words), Context (`docs/vision.md`,
-  facts, gotchas, files in scope), Out of scope, Done when, Proof required, Review tier. Agent
+  the plan file if there is one, the relevant parts of `docs/architecture.md`, facts, gotchas,
+  files in scope), Out of scope, Done when, Proof required, Review tier. Agent
   files set the report format; for agents whose file sets none, and built-ins like Explore, ask
   for Result, Evidence, Open questions, Doc notes.
 - For a big independent chunk I'd want to watch or steer, propose a separate session instead.
@@ -88,7 +92,10 @@ back.
   `docs/vision.md` with me.
 - **Durable knowledge lives in files that load on their own:** gotchas and decisions in the
   project's `CLAUDE.md`, design facts in `docs/`. At the end of each phase, fold agents' doc notes
-  in; record only what a cold session would rediscover the hard way, and prune what's stale.
+  in; record only what a cold session would rediscover the hard way, and prune what's stale. When
+  a feature ships (Done means met), fold its durable facts into `docs/architecture.md` and its
+  technical decisions into the project `CLAUDE.md`; propose product decisions for the vision's
+  Decisions. Then delete its plan file in the commit that ships the feature.
 - **Report each subagent you spawn:** name, purpose, what it returned, and the token cost the
   harness reports. If it reports none, say so; label any estimate as one, and never base it on
   character counts.
