@@ -9,6 +9,9 @@
 - Install: `<command>`
 - Run: `<command>`
 - Test: `<command>`
+- Fast tests: `<command>`. Once `FAST_TEST_CMD` in `.claude/hooks/fast-tests.sh` is set to this,
+  they run when the implementer (or a specialist listed in `GATED_AGENTS`) finishes.
+- E2E tests: `<command>`
 - Lint/format: `<command>`
 
 ## Conventions
@@ -21,7 +24,7 @@
 - **Agents:** project specialists live in `.claude/agents/`. Global ones (reviewer, tester,
   implementer) fill the gaps.
 
-## Project-specific cautions
+## Slow-down areas (in addition to the global list)
 - <areas where agents tend to go wrong in this codebase, or that need my sign-off>
 
 ## Gotchas and decisions

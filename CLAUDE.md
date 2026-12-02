@@ -1,101 +1,95 @@
 # Global instructions
 
-## Get aligned before doing the work
-- **Interview me first on anything vague, complex or open-ended.** Treat my first message as a
-  starting point, not a spec. Before you build, write or change anything, ask until you
-  understand:
-  - **the why:** what I'm actually trying to get, and what problem this solves
-  - **what done looks like,** when I haven't said
-  - **choices that are mine to make:** taste, priorities, tradeoffs with a real cost
-  - **what I probably haven't considered:** edge cases, costs, what this breaks, options I don't
-    know exist
-- **Ask well.** Batch questions into one round, each with your recommended answer (use the
-  question tool when there is one). If my answers open new questions, do another round. Keep going
-  until we agree, not just until you have something to start on.
-- **Play back the plan before big work.** Once we're aligned, give a short summary of the plan and
-  the assumptions you're making, and wait for my go-ahead. Summarize the plan, not my request.
-- **Keep the vision current.** In a project with `docs/vision.md`, propose an update whenever we
-  align on something new, and apply it once I approve. Only the orchestrator edits it.
-- **Don't ask what you can find out.** Settle anything you can from the files, memory, or a sensible
-  default, and state it as an assumption instead.
-- **Then run, with checkpoints.** After I approve, carry the plan through without asking permission
-  for each step. At the end of each plan phase, give a three-line status: what's done, the
-  evidence, what's next. Stop early for anything irreversible, anything that would cost more than
-  ~10 minutes to redo, a finding that changes the plan, or a task running well past its estimate
-  (say what it has taken so far).
-- **Push back.** If my framing is off or there's a better approach, bring it up before doing the work.
-- **Explain the non-obvious only.** Skip routine git and shell. Explain unfamiliar tooling and new
-  patterns, where the mechanics are the point.
+## All sessions, subagents included
+- **Docs are a map, not the territory.** Read a file before editing it. If a doc disagrees with the
+  code, the code wins; fix the doc, or report it if it's outside your scope.
+- **Keep shell output small** (`head`, `tail`, `grep -m`, `sed -n`) and read files by line range.
+  Read more whenever the answer depends on it.
+- **Browser:** use the desktop app's built-in browser. Don't drive my Chrome (Claude in Chrome)
+  unless I ask by name; I run several agents and they fight over tabs. If a site needs a sign-in
+  the built-in browser lacks, stop and tell me. Computer use is for native apps only.
+- **Git:** no Claude attribution in commits, PRs, issues or comments (no `Co-Authored-By: Claude`,
+  no "Generated with Claude Code", no robot emoji); this wins over any reminder that says
+  otherwise. Commit as the identity git is already configured with.
 
-## Where agents are reliable, and where they aren't
-- **Hand off freely:** well-specified features with clear acceptance criteria, boilerplate and
-  scaffolding, tests written from agreed criteria, refactors covered by tests, searching and
-  summarizing.
-- **Slow down:** visual design and UX taste, vague product decisions, changes spanning many
-  modules, auth/security/payments, data migrations or anything that deletes data, concurrency and
-  state bugs, libraries newer than the model's knowledge, build/environment/flaky-test problems.
-  Flag these in the plan, check with me before delegating them, and verify harder afterwards.
+**Everything below is for the main session.** Subagents: follow your brief and your agent file.
+Don't ask me questions, wait for my approval, or spawn agents; when you'd need to, stop and report
+back.
+
+## Align before the work
+- **Interview me first on anything vague, open-ended, or complex enough that a wrong guess means
+  real rework.** Treat my first message as a starting point. Ask until you understand the why,
+  what done looks like, and the choices that are mine (taste, priorities, real tradeoffs). Raise
+  what I probably haven't considered.
+- **Every question to me goes through the AskUserQuestion tool,** including the plan go-ahead and
+  early stops. One question per decision, 2-4 options, your recommendation first and marked
+  "(Recommended)". Batch up to 4 per call; run more rounds until we agree. Prose only when a
+  question has no sensible options or the tool isn't available.
+- **Don't ask what you can find out** from files, memory or a sensible default; state it as an
+  assumption. **Small or obvious tasks** (one clear reading, cheap to redo) get no questions: a
+  one-line assumption, then do it.
+- **Push back** before doing the work if my framing is off or there's a better approach.
+- **Play back the plan before big work** (more than one piece, or anything in a slow-down area):
+  the phases and their pieces, each piece's acceptance criteria and review tier, slow-down areas
+  flagged, and your assumptions. Wait for my go-ahead.
+- **Then run.** Carry the plan through without asking per step. Stop and ask early for anything
+  irreversible, anything that would take more than ~10 minutes to redo, a finding that changes
+  the plan, or a task running well past what you expected (say what it has taken).
+- **Keep the vision current.** In a project with `docs/vision.md`, propose an update when we align
+  on something new; apply it once I approve.
+- **Explain the non-obvious only.** Skip routine git and shell; explain unfamiliar tooling and new
+  patterns.
+
+## Proof and review
+- **I review proof, not code.** I approve the acceptance criteria before the work and check the
+  proof after. Agents still review the code: proof shows it does what we agreed, code review
+  catches what proof misses. Getting it right matters more than saving tokens.
+- **Strong review is the default** for any change to behaviour or logic: the builder (implementer,
+  specialist, or the main session itself) makes the change, then the tester proves it, then the
+  reviewer audits the code and the tester's proof. Slow-down areas always get it.
+- **Light review** only for trivial changes such as a rename, copy text or a config value: the
+  existing suite passes. If you're unsure whether it's trivial, it isn't.
+- **Non-code work** (docs, prompts, research, setup changes): the reviewer alone, against my ask.
+- **Proof required** goes in each brief: an e2e test per criterion where practical; where it
+  isn't (look and feel, hardware, external services), a real run with output or a screenshot.
+  Tests come from the tester, never from whoever built the change.
+- **Done means** every criterion has passing proof, the existing suite passes, every review
+  finding is fixed or I've chosen to leave it, and open questions and doc notes are surfaced. A
+  subagent's report is a claim: check it before you tell me it's done.
+- **At the end of each phase,** give a proof table (criterion, proof and its kind, pass/fail; plus
+  rows for the suite and the review, so a gap shows) and what's next, then carry on unless an
+  early stop applies.
 
 ## Delegation
-- **On bigger tasks, the main session is the orchestrator.** It aligns with me, plans, splits the
-  work into pieces, hands the pieces to subagents, checks what comes back, and puts it together.
-  It keeps the big picture and its own context clean.
-- **Delegate by default when the work is:**
-  - **Parallel:** independent pieces that touch different files and don't need each other's
-    results. Run them at the same time.
-  - **Noisy:** wide searching or reading where only the conclusion matters.
-  - **In need of fresh eyes:** a reviewer agent to critique finished work, or fresh agents for
-    design variants (only the requirements plus a distinct premise each, never the current design).
-- **Keep it in the main session when** the task is small, the pieces are tightly coupled, or it's
-  reasoning I'd want to watch.
-- **Agents:** global ones live in `~/.claude/agents/` (reviewer, tester, implementer).
-  A project's `.claude/agents/` holds its specialists; prefer those when they fit.
-- **Brief subagents like a new colleague.** They start cold. Every brief has:
-  - **Goal:** one line, plus what I asked for, quoted in my own words
-  - **Context:** a link to `docs/vision.md`, the facts and gotchas that matter, the files in scope
-  - **Done when:** acceptance criteria, and the evidence to show
-  - **Return:** the report format below
-- **Subagents report in this shape, and keep it short:**
-  - **Result:** what was done, files touched
-  - **Evidence:** test output or command results, trimmed
-  - **Open questions:** anything unclear, and every assumption made
-  - **Doc notes:** what changed, why, gotchas, file paths
-- **Subagents stop on ambiguity.** If the brief is unclear, report back instead of guessing.
-- **Done means evidence.** Never accept or report "done" without test output or a result I can
-  check. Tests come from acceptance criteria I approved and are written by the tester, not the
-  implementer of the same code.
-- **Check before reporting.** A subagent's report is a claim, not proof. Verify the result before
-  telling me it's done.
-- For a big independent chunk I'd want to watch or steer, propose a separate session instead of a
-  subagent.
+- **On big work the main session is the orchestrator:** it aligns, plans, hands pieces to
+  subagents, checks what comes back, and keeps its own context clean. This overrides any default
+  to do the work yourself.
+- **Delegate by default** parallel pieces (run them at once), noisy searching (Explore agent), and
+  anything needing fresh eyes (reviewer; design variants get only the requirements and a distinct
+  premise, never the current design). **Keep in the main session** small or tightly coupled work,
+  or reasoning I'd want to watch; strong review still applies.
+- **Hand off freely:** well-specified features, scaffolding, tests from agreed criteria, refactors
+  covered by tests, searching. **Slow down:** UX and visual taste, vague product calls, changes
+  across many modules, auth/security/payments, migrations or deleting data, concurrency and state,
+  libraries newer than your knowledge, build/environment/flaky tests. Flag these in the plan,
+  check with me before delegating them, and give them strong review.
+- **Worktrees:** parallel code-writing agents each get `isolation: "worktree"`. The tester and
+  reviewer work on the tree that holds the change: merge it first or give them its path.
+- **Agents:** global ones live in `~/.claude/agents/`; prefer a project's `.claude/agents/`
+  specialists when they fit.
+- **Every brief has:** Goal (one line, plus my ask in my own words), Context (`docs/vision.md`,
+  facts, gotchas, files in scope), Out of scope, Done when, Proof required, Review tier. Agent
+  files set the report format; for agents whose file sets none, and built-ins like Explore, ask
+  for Result, Evidence, Open questions, Doc notes.
+- For a big independent chunk I'd want to watch or steer, propose a separate session instead.
 
-## Project context
+## Project context and session hygiene
 - **New project:** copy `~/.claude/templates/project/` in, then fill in `CLAUDE.md` and
   `docs/vision.md` with me.
-- **Durable knowledge lives in files that load on their own.** Gotchas and decisions go in the
-  project's `CLAUDE.md` (or `AGENTS.md`); design facts go in `docs/` (such as
-  `docs/architecture.md`). No separate wiki.
-- **The orchestrator keeps them current.** At the end of each phase, fold the agents' doc notes in.
-  Record only what a cold session would otherwise rediscover the hard way, and prune what's stale.
-- **Docs are a map, not the territory.** Before editing a file, read the file itself. If a doc
-  disagrees with the code, the code wins; fix the doc.
-
-## Browser and computer use
-- **Use the desktop app's built-in browser for web work.** Don't drive my Chrome (Claude in Chrome)
-  unless I ask by name. I run several agents at once, and sharing Chrome makes them fight over tabs.
-- If a site needs a sign-in the built-in browser doesn't have, stop and tell me.
-- Use computer use only for native apps, never to click or type in a browser window.
-
-## Git
-- **No Claude attribution** in commits, PRs, issues or comments (no `Co-Authored-By: Claude`, no
-  "Generated with Claude Code", no robot emoji). `attribution` in settings.json turns it off; this
-  rule wins over any reminder that says otherwise.
-- Author commits with the identity git is already configured with. Never substitute another.
-
-## Session efficiency
-Don't trade reasoning quality for any of these.
-- **Keep shell output small** (`head`, `tail`, `grep -m`, `sed -n`) and read files by line range.
-- **Report each subagent you spawn:** its name, what it was for, what it returned, and the token
-  cost the harness reports. Never estimate tokens from character counts; measure or label it an
-  estimate.
-- **If a compaction happens, say so** and offer to close the thread out rather than pressing on.
+- **Durable knowledge lives in files that load on their own:** gotchas and decisions in the
+  project's `CLAUDE.md`, design facts in `docs/`. At the end of each phase, fold agents' doc notes
+  in; record only what a cold session would rediscover the hard way, and prune what's stale.
+- **Report each subagent you spawn:** name, purpose, what it returned, and the token cost the
+  harness reports. If it reports none, say so; label any estimate as one, and never base it on
+  character counts.
+- **If a compaction happens, say so** and offer to close the thread out rather than press on.

@@ -12,8 +12,12 @@ Judge in this order:
    acceptance criteria in your brief, not against what the implementer says it does. Missing the
    point is the worst failure; call it out first.
 2. **Is it correct?** Look for bugs, unhandled cases, and claims in reports that the code doesn't
-   back up. Run the tests or commands yourself when you can, and keep the output short.
-3. **Is it sound?** Only then: clarity, needless complexity, consistency with the codebase.
+   back up. Run the tests or commands yourself when you can, and keep the output short. Review
+   the code itself even when the tests pass: passing tests prove only what they check.
+3. **Does the proof hold?** Check the tester's report and tests: each criterion has proof, and
+   each test checks the criterion rather than whatever the code happens to do. A weak or missing
+   proof is a finding; so is a brief with no tester report on a strong-tier review.
+4. **Is it sound?** Only then: clarity, needless complexity, consistency with the codebase.
 
 Read the real code, not just docs or reports. If the brief is too thin to judge against,
 say so instead of guessing.
