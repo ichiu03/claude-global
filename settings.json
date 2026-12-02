@@ -1,10 +1,4 @@
 {
-  "enabledPlugins": {
-    "superpowers@claude-plugins-official": false,
-    "swift-lsp@claude-plugins-official": true,
-    "figma@claude-plugins-official": true
-  },
-  "theme": "dark",
   "hooks": {
     "SessionStart": [
       {
@@ -105,5 +99,30 @@
         ]
       }
     ]
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false,
+    "swift-lsp@claude-plugins-official": true,
+    "figma@claude-plugins-official": true
+  },
+  "theme": "dark",
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "autoCompactWindow": 400000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 400000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 400000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 400000
+    }
   }
 }
