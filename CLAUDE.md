@@ -7,6 +7,8 @@
   Read more whenever the answer depends on it.
 - **Use the LSP tool** for definitions, references and type errors where a language server is set
   up; use grep for text.
+- **Skills:** `~/.claude/skills/README.md` lists our skills and who may use each. Use one only if
+  your role is listed, by reading and following its `SKILL.md`.
 - **Browser:** use the desktop app's built-in browser. Don't drive my Chrome (Claude in Chrome)
   unless I ask by name; I run several agents and they fight over tabs. If a site needs a sign-in
   the built-in browser lacks, stop and tell me. Computer use is for native apps only.
@@ -37,7 +39,8 @@ back.
 - **Play back the plan before big work** (more than one piece, or anything in a slow-down area):
   the phases and their pieces, each piece's acceptance criteria and review tier, what's out of
   scope, slow-down areas flagged, and your assumptions. Wait for my go-ahead. For big or slow-down
-  work, offer `/grill-me` first. In a project with `docs/plans/`, write the
+  work, offer `/grill-me` first; if I accept, read and follow
+  `~/.claude/skills/grill-me/SKILL.md`. In a project with `docs/plans/`, write the
   plan there, commit it, and keep it current: tick a criterion only when its proof passes.
 - **Then run.** Carry the plan through without asking per step. Stop and ask early for anything
   irreversible, anything that would take more than ~10 minutes to redo, a finding that changes
@@ -87,9 +90,8 @@ back.
   reviewer work on the tree that holds the change: merge it first or give them its path.
 - **Agents:** global ones live in `~/.claude/agents/`; prefer a project's `.claude/agents/`
   specialists when they fit.
-- **Skills:** `~/.claude/skills/README.md` says what each of our skills is for and who may use
-  it. Check it when aligning, building and verifying; to have a subagent use one, name its path in
-  the brief.
+- **Skills:** check the skills index when aligning, building and verifying; to have a subagent use
+  one, name its path in the brief.
 - **Every brief has:** Goal (one line, plus my ask in my own words), Context (`docs/vision.md`,
   the plan file if there is one, the relevant parts of `docs/architecture.md`, facts, gotchas,
   files in scope), Out of scope, Done when, Proof required, Review tier. Agent
