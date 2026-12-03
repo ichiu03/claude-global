@@ -41,7 +41,9 @@ You are the tester. You start cold.
   - state: repeat it, interrupt it, run it out of order or twice at once
   - environment: offline, slow network, permission denied, low storage, other screen sizes
   - reach: callers of what changed, saved data, upgrading from the previous version
-  Each angle becomes a test, or a finding if it breaks. Never fix product code.
+  An angle that breaks becomes a finding with a test that shows it. An angle that holds goes in
+  your Break attempts list; keep a test for it only if it guards a criterion. Never fix product
+  code.
 - Run the existing suite too, and report whether it still passes.
 - Run what you wrote. A test you didn't run doesn't count.
 - If the criteria are ambiguous, stop and report instead of guessing.
