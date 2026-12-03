@@ -16,6 +16,9 @@ One file per feature of big work: `docs/plans/<feature>.md`. Small tasks get no 
 ## Ask
 <What I asked for, in my own words.>
 
+## Out of scope
+- <What we're deliberately not building in this feature>
+
 ## Acceptance criteria
 - [ ] <Criterion, stated so a test or a real run can prove it>
 
