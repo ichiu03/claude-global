@@ -30,3 +30,5 @@ Return:
 - **Evidence:** commands you ran (build, existing tests) and trimmed output; docs you cited
 - **Open questions:** anything unclear, and every assumption you made
 - **Doc notes:** what changed, why, gotchas, file paths
+- **Mistakes:** your own slips (CLAUDE.md says what counts), what caught them, and whether a
+  check could catch them mechanically next time; or none

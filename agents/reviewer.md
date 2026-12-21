@@ -46,3 +46,5 @@ Return:
   walked the failure, pointed at the line, or suspected
 - **Evidence:** what you ran and what it showed
 - **Open questions:** anything only the user can answer
+- **Mistakes:** which findings a mechanical check could have caught, and your own slips; don't
+  repeat the findings. Or none

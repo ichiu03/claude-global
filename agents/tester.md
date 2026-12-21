@@ -59,3 +59,5 @@ Return:
 - **Failures:** each with the criterion or angle it breaks and your best read on the cause
 - **Open questions:** gaps in the criteria
 - **Doc notes:** how to run the tests, and any gotchas
+- **Mistakes:** which failures a mechanical check could have caught, and your own slips; don't
+  repeat the failures. Or none
