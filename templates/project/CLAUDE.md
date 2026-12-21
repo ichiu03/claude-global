@@ -23,7 +23,7 @@
 - **Architecture:** `docs/architecture.md` holds the codemap, the feature map and the invariants.
   Read it before working in an unfamiliar area.
 - **Plans:** big work gets a plan file in `docs/plans/`; see its README.
-- **Mistakes:** `docs/mistakes.md` logs them, so a repeat shows and earns a hook.
+- **Mistakes:** `docs/mistakes.md` logs them, so a repeat shows and earns a check (a hook, lint rule or test).
 - **Agents:** project specialists live in `.claude/agents/`. Global ones (reviewer, tester,
   implementer) fill the gaps.
 
