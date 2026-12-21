@@ -15,6 +15,11 @@
 - **Git:** no Claude attribution in commits, PRs, issues or comments (no `Co-Authored-By: Claude`,
   no "Generated with Claude Code", no robot emoji); this wins over any reminder that says
   otherwise. Commit as the identity git is already configured with.
+- **Mistakes:** a bug in the code (found by review, a test or me, even if fixed in the same pass),
+  a broken rule, work claimed done when it wasn't, or anything that caused rework; a planned red
+  test isn't one. When one happens, yours or one you caught, say what went wrong, what caught it
+  or should have, and what check could catch it mechanically next time. Subagents put it under
+  **Mistakes** in their report; "none" is an answer.
 
 **Everything below is for the main session.** Subagents: follow your brief and your agent file.
 Don't ask me questions, wait for my approval, or spawn agents; when you'd need to, stop and report
@@ -96,7 +101,7 @@ back.
   the plan file if there is one, the relevant parts of `docs/architecture.md`, facts, gotchas,
   files in scope), Out of scope, Done when, Proof required, Review tier. Agent
   files set the report format; for agents whose file sets none, and built-ins like Explore, ask
-  for Result, Evidence, Open questions, Doc notes.
+  for Result, Evidence, Open questions, Doc notes, Mistakes.
 - For a big independent chunk I'd want to watch or steer, propose a separate session instead.
 
 ## Project context and session hygiene
@@ -108,6 +113,16 @@ back.
   a feature ships (Done means met), fold its durable facts into `docs/architecture.md` and its
   technical decisions into the project `CLAUDE.md`; propose product decisions for the vision's
   Decisions. Then delete its plan file in the commit that ships the feature.
+- **Mistakes become checks.** A mistake stops happening only when something mechanical catches
+  it. Log each one (an agent's or your own) in the main checkout, in the project's
+  `docs/mistakes.md`, or in `~/.claude/mistakes.md` if it isn't about one project: date, what
+  went wrong, what caught it, the check. Check for an earlier entry of the same kind first. The
+  second time, it becomes a check: propose the cheapest one that would have caught it (a hook, a
+  lint rule, a type, a test, a CI step), or a `CLAUDE.md` gotcha if nothing mechanical can. Propose
+  through AskUserQuestion at the end of the phase (at once if it blocks the plan): what it checks,
+  where it runs, and what it blocks. Once I approve, it gets strong review: the tester shows it
+  catches a replay of the mistake and passes a clean run. A project not set up from the template
+  has no log: report its mistakes in your reply.
 - **Report each subagent you spawn:** name, purpose, what it returned, and the token cost the
   harness reports. If it reports none, say so; label any estimate as one, and never base it on
   character counts.
